@@ -1,0 +1,158 @@
+/* =========================== */
+/* Main Container       */
+/* =========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* =========================== */
+/* App Container               */
+/* =========================== */
+.app-container {
+  min-height: 100vh;
+  background: #f5f6fa;
+  color: #2f3640;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode styles */
+.app-container.dark {
+  background: #2f3640;
+  color: #f5f6fa;
+}
+
+/* Page title */
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  margin-bottom: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  background: #0984e3;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.theme-toggle:hover {
+  background: #74b9ff;
+}
+
+/* Search bar */
+.search-bar {
+  margin-bottom: 2rem;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #dcdde1;
+  width: 250px;
+  font-size: 1rem;
+  outline: none;
+}
+.app-container.dark .search-bar {
+  background: #353b48;
+  border: 1px solid #636e72;
+  color: #f5f6fa;
+}
+
+/* =========================== */
+/* Cards Grid (Responsive) */
+/* =========================== */
+.cards-grid {
+  display: grid;
+  justify-content: center;
+  gap: 1.5rem;
+  
+  /* Default: 3 columns */
+  grid-template-columns: repeat(3, 220px);
+}
+
+@media (max-width: 1000px) {
+  /* Medium screens: 2 columns */
+  .cards-grid {
+    grid-template-columns: repeat(2, 220px);
+  }
+}
+
+@media (max-width: 700px) {
+  /* Small screens: 1 column */
+  .cards-grid {
+    grid-template-columns: 1fr;
+    justify-items: center; 
+  }
+}
+
+/* =========================== */
+/* Profile Card Styling        */
+/* =========================== */
+.profile-card {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 220px; 
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode card */
+.app-container.dark .profile-card {
+  background: #353b48;
+  color: #f5f6fa;
+}
+
+/* Avatar */
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  object-fit: cover;
+}
+
+/* Follow button */
+.follow-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #00b894;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.follow-btn:hover {
+  background: #55efc4;
+}
+
+/* Unfollow state */
+.follow-btn.unfollow {
+  background: #d63031;
+}
+
+.follow-btn.unfollow:hover {
+  background: #ff7675;
+}
+
+/* Dark mode button tweaks */
+.app-container.dark .follow-btn {
+  background: #0984e3;
+}
+
+.app-container.dark .follow-btn.unfollow {
+  background: #e17055;
+}
